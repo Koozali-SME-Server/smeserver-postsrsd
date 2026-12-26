@@ -19,8 +19,8 @@ AutoReqProv: no
 SME Server configuration for postsrsd - Sender Rewriting Scheme (SRS) provider
 
 %changelog
-* Day MMMM DD YYYY <brianr@koozali.org> 1.0-1.sme
-- Initial code - create RPM [SME:99999]
+* Sat Dec 26 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-1.sme
+- initial SME11 release
 
 %prep
 
@@ -34,6 +34,7 @@ rm -rf $RPM_BUILD_ROOT
 (cd root   ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
 rm -f %{name}-%{version}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
+  --file /sbin/e-smith/systemd/postsrsd-generate-secret  'attr(755,root,root)' \
 > %{name}-%{version}-filelist
 #echo "%doc COPYING"  >> %{name}-%{version}-filelist
 #--dir <dir> 'attr(755,user,grp)' \

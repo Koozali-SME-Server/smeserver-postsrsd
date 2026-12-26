@@ -1,0 +1,27 @@
+{
+    use esmith::DomainsDB;
+    my $ddb = esmith::DomainsDB->open_ro();
+
+    my $srs_domain = $postsrsd{SrsDomain} || $DomainName;
+    my $fwd_port   = $postsrsd{ForwardPort} || '10001';
+    my $rev_port   = $postsrsd{ReversePort} || '10002';
+    my $sep        = $postsrsd{Separator} || '=';
+
+    my @domains = ($DomainName, $srs_domain);
+    if ($ddb) {
+        for my $d ($ddb->domains) {
+            push @domains, $d->key;
+        }
+    }
+    my %seen;
+    my @unique_domains = grep { defined $_ && length $_ && !$seen{$_}++ } @domains;
+
+    $OUT .= "SRS_DOMAIN=$srs_domain\n";
+    $OUT .= "SRS_EXCLUDE_DOMAINS=" . join(',', @unique_domains) . "\n";
+    $OUT .= "SRS_SECRET=/etc/postsrsd.secret\n";
+    $OUT .= "SRS_FORWARD_PORT=$fwd_port\n";
+    $OUT .= "SRS_REVERSE_PORT=$rev_port\n";
+    $OUT .= "SRS_SEPARATOR=$sep\n";
+    $OUT .= "RUN_AS=nobody\n";
+    $OUT .= "CHROOT=/var/lib/postsrsd\n";
+}

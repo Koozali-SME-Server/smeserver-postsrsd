@@ -2,3 +2,5 @@
 *.log
 *spec-20*
 *.xz
+*.tar.gz
+*.tgz

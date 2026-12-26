@@ -13,6 +13,9 @@ $event = 'smeserver-postsrsd-update';
 
 foreach my $file (qw(
         /etc/systemd/system-preset/49-koozali.preset
+        /etc/default/postsrsd
+	/etc/postfix/main.cf
+	
 ))
 {
     templates2events( $file, $event );
@@ -22,7 +25,29 @@ event_link('systemd-default', $event, '10');
 event_link('systemd-reload', $event, '50');
 
 #services we might need to restart
-#event_services($event, 'xxxx' => 'restart', 'yyyy' => 'restart');
+event_services($event, postsrsd=> 'restart', postfix => 'restart');
+
+### other events
+#
+#
+foreach my $event (qw(
+		email-update
+		domain-create
+		domain-modify
+		domain-delete
+	))
+{
+	foreach my $file (qw(
+		/etc/default/postsrsd
+		/etc/postfix/main.cf
+
+	))
+	{
+	    templates2events( $file, $event );
+	};
+	event_services($event, postsrsd=> 'restart');
+}
+
 
 #Backup contrib files
 # backup_includes("smeserver-postsrsd", qw(

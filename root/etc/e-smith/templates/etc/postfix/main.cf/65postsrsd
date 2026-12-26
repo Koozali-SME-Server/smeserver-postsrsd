@@ -1,0 +1,13 @@
+{
+    return "# postsrsd disabled\n"
+        unless (($postsrsd{status} || 'disabled') eq 'enabled');
+
+    my $fwd = $postsrsd{ForwardPort} || '10001';
+    my $rev = $postsrsd{ReversePort} || '10002';
+
+    $OUT .= "# PostSRSd sender/recipient canonical rewriting\n";
+    $OUT .= "sender_canonical_maps = tcp:127.0.0.1:$fwd\n";
+    $OUT .= "sender_canonical_classes = envelope_sender\n";
+    $OUT .= "recipient_canonical_maps = tcp:127.0.0.1:$rev\n";
+    $OUT .= "recipient_canonical_classes = envelope_recipient, header_recipient\n";
+}
